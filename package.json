@@ -1,0 +1,30 @@
+{
+  "name": "pompweb",
+  "version": "1.0.0",
+  "description": "Web documentation crawler that converts websites to Markdown for RAG applications",
+  "main": "dist/index.js",
+  "bin": {
+    "pompweb": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "tsx src/cli.ts",
+    "dev": "tsx src/cli.ts"
+  },
+  "keywords": ["crawler", "scraper", "markdown", "documentation", "rag"],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "commander": "^14.0.2",
+    "crawlee": "^3.15.3",
+    "playwright": "^1.57.0",
+    "turndown": "^7.2.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.0",
+    "@types/turndown": "^5.0.6",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}
