@@ -30,7 +30,7 @@ npm start https://www.betaflight.com/docs/wiki
 This will:
 1. Crawl the entire documentation site
 2. Convert each page to Markdown
-3. Save files to the `./output` directory
+3. Save files to `./output/betaflight/` (domain-based subdirectory)
 
 ### With Custom Options
 
@@ -85,6 +85,19 @@ npm start https://docs.example.com \
 ```
 
 ## Output Format
+
+### Directory Structure
+
+Files are automatically organized by domain name. The domain name is extracted from the URL with `www.` and the TLD (`.com`, `.org`, etc.) removed.
+
+Examples:
+- `https://www.betaflight.com/docs/wiki` → `./output/betaflight/`
+- `https://docs.python.org/guide` → `./output/docs.python/`
+- `https://en.wikipedia.org/wiki/Main` → `./output/en.wikipedia/`
+
+You can override the base output directory with the `--output` option, and the domain subdirectory will be created inside it.
+
+### Markdown Files
 
 Each crawled page is saved as a Markdown file with metadata:
 
@@ -177,12 +190,13 @@ import { DocumentationCrawler } from 'pompweb';
 
 const crawler = new DocumentationCrawler({
   startUrl: 'https://docs.example.com',
-  outputDir: './my-output',
+  outputDir: './my-output',  // Will create './my-output/docs.example/'
   maxPages: 50,
   includePaths: ['/docs'],
 });
 
 await crawler.crawl();
+// Files will be saved to './my-output/docs.example/*.md'
 ```
 
 ## Requirements

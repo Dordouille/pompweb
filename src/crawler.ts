@@ -24,6 +24,11 @@ export class DocumentationCrawler {
       maxPages: 100,
       ...options,
     };
+
+    // Create subdirectory based on domain name
+    const domainName = this.extractDomainName(options.startUrl);
+    this.options.outputDir = path.join(this.options.outputDir!, domainName);
+
     this.converter = new HtmlToMarkdownConverter();
   }
 
@@ -111,7 +116,7 @@ export class DocumentationCrawler {
           });
 
         } catch (error) {
-          log.error(`Error processing ${url}:`, error);
+          log.error(`Error processing ${url}: ${error}`);
         }
       },
 
@@ -210,5 +215,25 @@ scraped_at: ${new Date().toISOString()}
 
 `;
     return metadata + markdown;
+  }
+
+  private extractDomainName(url: string): string {
+    const urlObj = new URL(url);
+    let hostname = urlObj.hostname;
+
+    // Remove 'www.' prefix if present
+    if (hostname.startsWith('www.')) {
+      hostname = hostname.substring(4);
+    }
+
+    // Remove domain extension (.com, .org, .net, etc.)
+    const parts = hostname.split('.');
+    if (parts.length > 1) {
+      // Remove the last part (TLD)
+      parts.pop();
+      hostname = parts.join('.');
+    }
+
+    return hostname;
   }
 }
